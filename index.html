@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Meu Bolso" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Meu Bolso — Controle Financeiro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Meu Bolso</span>
+          <span class="brand-sub">Controle Financeiro</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block sidebar-cta" id="btnNewTxSidebar" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Novo lançamento
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Visão Geral</span>
+        </button>
+        <button class="nav-item" data-view="transactions" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span>Lançamentos</span>
+        </button>
+        <button class="nav-item" data-view="budgets" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Orçamento</span>
+          <span class="nav-badge" id="alertBadgeSidebar" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.08H21a2 2 0 1 1 0 4h-.09c-.65.06-1.16.48-1.51 1.08Z"/></svg>
+          <span>Ajustes &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary btn-block btn-sm" id="btnInstallAppSidebar" type="button" hidden>
+          📲 Instalar app
+        </button>
+        <button class="theme-toggle" id="themeToggleSidebar" type="button" aria-label="Alternar tema claro ou escuro">
+          <span class="theme-icon" id="themeIconSidebar" aria-hidden="true">🌙</span>
+          <span id="themeLabelSidebar">Modo escuro</span>
+        </button>
+        <p class="storage-note">Dados salvos localmente neste navegador.</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="brand-icon small" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+              </svg>
+            </div>
+            <span class="mobile-brand-name">Meu Bolso</span>
+          </div>
+          <h1 class="page-title" id="pageTitle">Visão Geral</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="month-picker" role="group" aria-label="Selecionar mês">
+            <button class="icon-btn" id="prevMonthBtn" type="button" aria-label="Mês anterior">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="month-label" id="currentMonthBtn" type="button" title="Ir para o mês atual">Dezembro 2026</button>
+            <button class="icon-btn" id="nextMonthBtn" type="button" aria-label="Próximo mês">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <button class="icon-btn mobile-theme-btn" id="themeToggleMobile" type="button" aria-label="Alternar tema">
+            <span id="themeIconMobile">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views -->
+      <div class="views-container">
+        <!-- DASHBOARD -->
+        <section class="view active" id="view-dashboard" aria-label="Visão Geral">
+          <!-- Alerts Banner Container -->
+          <div id="dashboardAlerts" class="alerts-stack"></div>
+
+          <!-- Summary Cards -->
+          <div class="kpi-grid">
+            <article class="card kpi-card kpi-balance">
+              <div class="kpi-header">
+                <span class="kpi-label">Saldo do mês</span>
+                <span class="kpi-pill" id="balanceStatusPill">Neutro</span>
+              </div>
+              <p class="kpi-value" id="kpiBalance">R$ 0,00</p>
+              <p class="kpi-sub" id="kpiBalanceSub">Receitas menos despesas</p>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Receitas</span>
+                <span class="kpi-dot dot-income" aria-hidden="true"></span>
+              </div>
+              <p class="kpi-value text-income" id="kpiIncome">R$ 0,00</p>
+              <p class="kpi-sub" id="kpiIncomeCount">0 lançamentos</p>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Despesas</span>
+                <span class="kpi-dot dot-expense" aria-hidden="true"></span>
+              </div>
+              <p class="kpi-value text-expense" id="kpiExpense">R$ 0,00</p>
+              <p class="kpi-sub" id="kpiExpenseCount">0 lançamentos</p>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Orçamento usado</span>
+                <button class="text-link-sm" data-goto="budgets" type="button">Ajustar</button>
+              </div>
+              <p class="kpi-value" id="kpiBudgetPct">0%</p>
+              <div class="progress-track sm">
+                <div class="progress-fill" id="kpiBudgetBar" style="width: 0%"></div>
+              </div>
+              <p class="kpi-sub" id="kpiBudgetSub">Sem limite definido</p>
+            </article>
+          </div>
+
+          <!-- Charts & Budget Preview -->
+          <div class="dashboard-grid">
+            <article class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Gastos por categoria</h2>
+                  <p class="panel-sub">Distribuição das despesas no mês</p>
+                </div>
+              </div>
+              <div id="categoryDonutWrap" class="donut-layout"></div>
+            </article>
+
+            <article class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Limites em destaque</h2>
+                  <p class="panel-sub">Categorias mais próximas do teto</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="budgets" type="button">Ver todos</button>
+              </div>
+              <div id="dashboardBudgetPreview" class="budget-preview-list"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Últimos lançamentos</h2>
+                  <p class="panel-sub">Movimentações mais recentes do mês</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="transactions" type="button">Ver extrato</button>
+              </div>
+              <div id="recentTxList" class="tx-list compact"></div>
+            </article>
+
+            <article class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Evolução (6 meses)</h2>
+                  <p class="panel-sub">Comparativo entre receitas e despesas</p>
+                </div>
+              </div>
+              <div id="trendChartWrap" class="trend-chart-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TRANSACTIONS -->
+        <section class="view" id="view-transactions" aria-label="Lançamentos">
+          <div class="card panel filters-panel">
+            <div class="filters-row">
+              <div class="input-with-icon flex-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="filterSearch" placeholder="Buscar por descrição ou observação..." />
+              </div>
+              <select id="filterType" aria-label="Filtrar por tipo">
+                <option value="all">Todos os tipos</option>
+                <option value="expense">Apenas despesas</option>
+                <option value="income">Apenas receitas</option>
+              </select>
+              <select id="filterCategory" aria-label="Filtrar por categoria">
+                <option value="all">Todas as categorias</option>
+              </select>
+              <select id="filterSort" aria-label="Ordenar lançamentos">
+                <option value="date-desc">Mais recentes</option>
+                <option value="date-asc">Mais antigos</option>
+                <option value="amount-desc">Maior valor</option>
+                <option value="amount-asc">Menor valor</option>
+              </select>
+            </div>
+            <div class="filters-summary">
+              <span id="filteredSummaryText">0 lançamentos</span>
+              <span id="filteredSummaryTotals"></span>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div id="allTxList" class="tx-list"></div>
+          </div>
+        </section>
+
+        <!-- BUDGETS -->
+        <section class="view" id="view-budgets" aria-label="Orçamento e Limites">
+          <article class="card panel budget-hero">
+            <div class="budget-hero-top">
+              <div>
+                <span class="eyebrow">ORÇAMENTO GERAL DO MÊS</span>
+                <h2 class="budget-hero-title" id="overallBudgetTitle">Defina seu limite mensal</h2>
+                <p class="panel-sub" id="overallBudgetSub">Estabeleça um teto geral para acompanhar quanto ainda pode gastar por dia.</p>
+              </div>
+              <div class="budget-hero-actions">
+                <button class="btn btn-secondary" id="btnEditOverallBudget" type="button">Definir teto mensal</button>
+              </div>
+            </div>
+            <div class="progress-track lg" id="overallBudgetTrack">
+              <div class="progress-fill" id="overallBudgetBar" style="width: 0%"></div>
+            </div>
+            <div class="budget-hero-stats">
+              <div>
+                <span class="mini-label">Gasto no mês</span>
+                <strong id="overallSpent">R$ 0,00</strong>
+              </div>
+              <div>
+                <span class="mini-label">Restante</span>
+                <strong id="overallRemaining">—</strong>
+              </div>
+              <div>
+                <span class="mini-label">Pode gastar por dia</span>
+                <strong id="overallDaily">—</strong>
+              </div>
+              <div>
+                <span class="mini-label">Soma dos limites</span>
+                <strong id="categoriesLimitSum">R$ 0,00</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="section-bar">
+            <div>
+              <h2>Limites por categoria</h2>
+              <p class="panel-sub" id="budgetThresholdHint">Alertas automáticos a partir de 80% do limite.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnNewCategory" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Nova categoria
+            </button>
+          </div>
+
+          <div id="budgetCategoriesGrid" class="budget-grid"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" id="view-settings" aria-label="Ajustes e Backup">
+          <div class="settings-grid">
+            <article class="card panel">
+              <h2>Alertas e Aparência</h2>
+              <p class="panel-sub">Personalize como o app avisa quando você está chegando no limite.</p>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Alerta de atenção antecipado</strong>
+                  <p class="setting-desc">Avisar quando uma categoria atingir esta porcentagem do limite.</p>
+                </div>
+                <div class="range-group">
+                  <input type="range" id="settingThreshold" min="50" max="95" step="5" value="80" />
+                  <span class="range-badge" id="settingThresholdVal">80%</span>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Tema visual</strong>
+                  <p class="setting-desc">Escolha entre modo claro ou escuro.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btnToggleThemeSettings" type="button">Alternar tema</button>
+              </div>
+            </article>
+
+            <article class="card panel">
+              <h2>Backup e Exportação</h2>
+              <p class="panel-sub">Seus dados ficam salvos neste navegador. Faça backup para nunca perder seu histórico.</p>
+
+              <div class="action-list">
+                <button class="btn btn-primary btn-block" id="btnInstallAppSettings" type="button" hidden>
+                  📲 Instalar app neste aparelho
+                </button>
+                <button class="btn btn-secondary btn-block" id="btnExportJson" type="button">
+                  Baixar backup completo (JSON)
+                </button>
+                <label class="btn btn-secondary btn-block file-btn" for="inputImportJson">
+                  Restaurar backup (JSON)
+                  <input type="file" id="inputImportJson" accept="application/json,.json" hidden />
+                </label>
+                <button class="btn btn-secondary btn-block" id="btnExportCsv" type="button">
+                  Exportar lançamentos (CSV / Excel)
+                </button>
+              </div>
+            </article>
+
+            <article class="card panel">
+              <h2>Categorias</h2>
+              <p class="panel-sub">Gerencie as categorias de receitas e despesas.</p>
+              <div id="settingsCategoriesList" class="cat-chip-list"></div>
+              <button class="btn btn-secondary btn-sm mt-12" id="btnNewCategorySettings" type="button">+ Adicionar categoria</button>
+            </article>
+
+            <article class="card panel danger-zone">
+              <h2>Dados de Teste e Limpeza</h2>
+              <p class="panel-sub">Preencha dados fictícios para explorar ou apague tudo para recomeçar do zero.</p>
+              <div class="action-list">
+                <button class="btn btn-secondary btn-block" id="btnLoadSample" type="button">
+                  Carregar dados de exemplo
+                </button>
+                <button class="btn btn-danger btn-block" id="btnResetAll" type="button">
+                  Apagar todos os dados
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" aria-label="Navegação móvel">
+      <button class="bottom-nav-item active" data-view="dashboard" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="bottom-nav-item" data-view="transactions" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Extrato</span>
+      </button>
+      <button class="bottom-nav-fab" id="btnNewTxFab" type="button" aria-label="Novo lançamento">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="bottom-nav-item" data-view="budgets" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Limites</span>
+        <span class="nav-dot-badge" id="alertBadgeMobile" hidden></span>
+      </button>
+      <button class="bottom-nav-item" data-view="settings" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.08H21a2 2 0 1 1 0 4h-.09c-.65.06-1.16.48-1.51 1.08Z"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Transaction -->
+  <div class="modal-backdrop" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="txModalTitle">Novo lançamento</h3>
+        <button class="icon-btn" data-close-modal="txModal" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="txForm" class="modal-body">
+        <input type="hidden" id="txId" />
+        <div class="segmented" role="radiogroup" aria-label="Tipo de lançamento">
+          <button type="button" class="seg-btn active-expense" data-tx-type="expense">Despesa</button>
+          <button type="button" class="seg-btn" data-tx-type="income">Receita</button>
+        </div>
+
+        <div class="field">
+          <label for="txAmount">Valor (R$)</label>
+          <input type="text" id="txAmount" inputmode="decimal" placeholder="0,00" required class="amount-input" />
+        </div>
+
+        <div class="field">
+          <label for="txDescription">Descrição</label>
+          <input type="text" id="txDescription" placeholder="Ex: Supermercado, Salário, Uber..." maxlength="80" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="txCategory">Categoria</label>
+            <select id="txCategory" required></select>
+          </div>
+          <div class="field">
+            <label for="txDate">Data</label>
+            <input type="date" id="txDate" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="txNote">Observação <span class="opt">(opcional)</span></label>
+          <input type="text" id="txNote" placeholder="Ex: Pago no débito" maxlength="120" />
+        </div>
+
+        <div id="txBudgetPreview" class="tx-budget-preview" hidden></div>
+
+        <div class="modal-footer">
+          <button class="btn btn-danger-ghost" id="btnDeleteTxInModal" type="button" hidden>Excluir</button>
+          <div class="modal-footer-right">
+            <button class="btn btn-secondary" data-close-modal="txModal" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Overall Budget -->
+  <div class="modal-backdrop" id="overallBudgetModal" role="dialog" aria-modal="true" aria-labelledby="overallModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="overallModalTitle">Teto mensal de gastos</h3>
+        <button class="icon-btn" data-close-modal="overallBudgetModal" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="overallBudgetForm" class="modal-body">
+        <p class="panel-sub">Quanto no máximo você quer gastar por mês no total? Deixe em branco ou 0 para remover o teto.</p>
+        <div class="field">
+          <label for="overallBudgetInput">Limite mensal (R$)</label>
+          <input type="text" id="overallBudgetInput" inputmode="decimal" placeholder="Ex: 3000,00" class="amount-input" />
+        </div>
+        <div class="modal-footer">
+          <div></div>
+          <div class="modal-footer-right">
+            <button class="btn btn-secondary" data-close-modal="overallBudgetModal" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar limite</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Category Budget Limit Quick Edit -->
+  <div class="modal-backdrop" id="catLimitModal" role="dialog" aria-modal="true" aria-labelledby="catLimitTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="catLimitTitle">Limite da categoria</h3>
+        <button class="icon-btn" data-close-modal="catLimitModal" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="catLimitForm" class="modal-body">
+        <input type="hidden" id="catLimitId" />
+        <p class="panel-sub" id="catLimitDesc">Defina o limite mensal para receber alertas automáticos.</p>
+        <div class="field">
+          <label for="catLimitInput">Limite mensal (R$)</label>
+          <input type="text" id="catLimitInput" inputmode="decimal" placeholder="0,00 (sem limite)" class="amount-input" />
+        </div>
+        <div class="modal-footer">
+          <div></div>
+          <div class="modal-footer-right">
+            <button class="btn btn-secondary" data-close-modal="catLimitModal" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: New/Edit Category -->
+  <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="catModalTitle">Nova categoria</h3>
+        <button class="icon-btn" data-close-modal="categoryModal" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="categoryForm" class="modal-body">
+        <input type="hidden" id="catId" />
+        <div class="field">
+          <label for="catName">Nome</label>
+          <input type="text" id="catName" placeholder="Ex: Academia, Pets, Freelance..." maxlength="30" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="catType">Tipo</label>
+            <select id="catType">
+              <option value="expense">Despesa</option>
+              <option value="income">Receita</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="catIcon">Ícone (emoji)</label>
+            <input type="text" id="catIcon" value="📌" maxlength="4" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Cor</label>
+          <div class="color-swatches" id="catColorSwatches"></div>
+        </div>
+        <div class="field" id="catBudgetFieldWrap">
+          <label for="catInitialBudget">Limite mensal (R$) <span class="opt">(opcional)</span></label>
+          <input type="text" id="catInitialBudget" inputmode="decimal" placeholder="0,00" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger-ghost" id="btnDeleteCategory" type="button" hidden>Excluir</button>
+          <div class="modal-footer-right">
+            <button class="btn btn-secondary" data-close-modal="categoryModal" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Arquivos de sistema / temporários
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+*.log
